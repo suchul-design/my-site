@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>메타 뮤즈(Meta Muse) 가입부터 실전 활용까지: 단계별 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      --font-headline: 'Noto Sans KR', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans KR', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'Public Sans', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 3. Shared tokens */
+      --positive: #00703c;
+      --positive-container: #e3f3eb;
+      --warning: #b54708;
+      --warning-container: #fef4e6;
+      --focus: var(--focus-yellow);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus styles (Handbook Treatment 4) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Top Index Header (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .index-header-tag {
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .index-header-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Hero / Masthead */
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .hero-block h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0;
+    }
+    .hero-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Quick-Jump TOC Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      border: 0;
+      cursor: pointer;
+    }
+    .toc-link:hover {
+      text-decoration-thickness: 3px;
+      background: var(--surface-container);
+    }
+    .toc-link:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Key Figures Grid */
+    .key-figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .key-figure-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .key-figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .key-figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .key-figure-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Narrative Sections */
+    .guide-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Inset Callouts (Handbook Treatment 2) */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 68ch;
+    }
+    .inset--warn {
+      border-left: var(--inset-error-rule);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .inset-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .inset--warn .inset-title {
+      color: var(--error);
+    }
+    .inset p, .inset ul {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inset ul {
+      padding-left: var(--space-lg);
+      margin-top: var(--space-xs);
+    }
+
+    /* Status Tags */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      line-height: 1.2;
+    }
+    .status-tag--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-tag--warn {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Grounded Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--active {
+      background: var(--on-surface);
+      color: var(--background);
+      box-shadow: var(--button-ground);
+      border: 1px solid var(--on-surface);
+    }
+    .button--active:hover {
+      background: var(--primary);
+    }
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Step Cards (Handbook Treatment 1 Square Step Badges) */
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .step-block {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: start;
+    }
+    .step-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 68ch;
+    }
+    .step-body h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .step-body p {
+      margin: 0;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .code-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Two-column asymmetric grid for Checklist & Setup / Architecture */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Architecture Diagram Box */
+    .arch-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-left: var(--inset-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .arch-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .arch-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 540px;
+    }
+    .arch-detail-box {
+      background: var(--background);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .arch-detail-title {
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .arch-detail-desc {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Checklist */
+    .checklist-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-left: var(--inset-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .checklist-header h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-row:hover {
+      background: var(--primary-container);
+    }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .check-row-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .check-row-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .check-row.is-done .check-row-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* 4-Part Formula Grid */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-card {
+      background: var(--surface-container-low);
+      border-top: 4px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .formula-num {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--tertiary);
+    }
+    .formula-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .formula-desc {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .formula-ex {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Interactive Prompt Builder */
+    .builder-shell {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-left: var(--inset-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .builder-fields {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-textarea {
+      width: 100%;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      min-height: 44px;
+    }
+    .field-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .builder-output-panel {
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .prompt-preview {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      min-height: 160px;
+      margin: 0;
+    }
+    .feedback-inline {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+    .feedback-inline.is-error {
+      color: var(--error);
+    }
+
+    /* Saved Custom Prompts List */
+    .saved-prompts-box {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .saved-prompt-item {
+      background: var(--background);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .saved-prompt-text {
+      font-size: 0.875rem;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    /* Use Cases Catalog */
+    .usecase-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .usecase-item {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .usecase-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .usecase-meta h3 {
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .usecase-meta p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .usecase-check {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-left: 3px solid var(--outline-variant);
+      padding-left: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .usecase-prompt-box {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .usecase-prompt-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .usecase-prompt-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+
+    /* Tables (Handbook spec: no vertical lines, no zebra, hairline under rows, right-aligned tabular nums) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .handbook-table th {
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      vertical-align: bottom;
+    }
+    .handbook-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .handbook-table th.num,
+    .handbook-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Chart Container */
+    .chart-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-left: var(--inset-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-panel h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      height: 280px;
+      background: var(--background);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Collapsible secondary details */
+    details.handbook-details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+    }
+    details.handbook-details summary {
+      font-weight: 700;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    details.handbook-details[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sources-footer h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .two-col-asymmetric,
+      .builder-grid,
+      .usecase-item {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .step-block {
+        grid-template-columns: 1fr;
+      }
+      .chart-box {
+        min-height: 240px;
+        height: 240px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- 1. Index Header & Title -->
+    <header class="hero-block">
+      <div class="index-header">
+        <span class="index-header-tag">STEP-BY-STEP GUIDE · 개인용 AI 에이전트</span>
+        <span class="index-header-meta">2026년 12월 10일 한국 정식 출시 기준</span>
+      </div>
+      <h1>메타 뮤즈(Meta Muse) 가입부터 실전 활용까지</h1>
+      <p class="hero-lede">
+        앱이나 컴퓨터를 꺼두어도 클라우드 전용 가상 컴퓨터에서 브라우저를 열고 일을 마치는 상주형 AI 에이전트, 메타 뮤즈의 계정 가입·초기 보안 설정·4요소 지시 공식·한국 특화 활용 예제를 순서대로 정리한 실무 안내서입니다.
+      </p>
+      <p class="hero-caption">
+        지원 환경: iOS · Android(메타 뮤즈 앱) · 웹(muse.ai) · Mac 앱 · WhatsApp · 만 18세 이상 이용 가능
+      </p>
+
+      <nav class="toc-strip" aria-label="안내서 목차">
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-how-it-works')">1. 작동 구조와 보안</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-onboarding')">2. 가입·초기 설정 4단계</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-prompt-formula')">3. 4요소 지시 공식 &amp; 생성기</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-usecases')">4. 한국 실전 활용 10선</button>
+        <button type="button" class="toc-link" onclick="jumpToSection('sec-plans')">5. 요금제·토큰·에이전트 비교</button>
+      </nav>
+    </header>
+
+    <!-- Key Figures -->
+    <section aria-label="메타 뮤즈 핵심 지표">
+      <div class="key-figures-grid">
+        <div class="key-figure-panel">
+          <span class="key-figure-label">시작 비용 및 주간 갱신</span>
+          <span class="key-figure-value">무료 시작</span>
+          <p class="key-figure-desc">기본 기능 무료(주간 약 1억 토큰 추정), 유료 Power(20달러)·Maximum(100달러)</p>
+        </div>
+        <div class="key-figure-panel">
+          <span class="key-figure-label">실행 환경</span>
+          <span class="key-figure-value">Muse Secure VM</span>
+          <p class="key-figure-desc">사용자별 독립 클라우드 PC에서 앱 종료 후에도 백그라운드 작업 수행</p>
+        </div>
+        <div class="key-figure-panel">
+          <span class="key-figure-label">한국 공식 제휴 파트너</span>
+          <span class="key-figure-value">9개 서비스</span>
+          <p class="key-figure-desc">11번가·무신사·올리브영·G마켓·마이리얼트립·쏘카·요기요 등</p>
+        </div>
+        <div class="key-figure-panel">
+          <span class="key-figure-label">외부 통신·자격증명 보호</span>
+          <span class="key-figure-value">Sentinel 분리</span>
+          <p class="key-figure-desc">독립 감시 에이전트가 요청 검사, 비밀번호·카드 번호 AI 모델 비노출</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: How it works -->
+    <section id="sec-how-it-works" class="guide-section">
+      <div class="section-header">
+        <span class="section-kicker">1단계 이해 · 일반 챗봇과의 차이</span>
+        <h2>답변만 하는 AI가 아니라, 전용 클라우드 컴퓨터에서 대신 행동하는 비서</h2>
+        <p class="section-prose">
+          기존 채팅 AI는 질문에 텍스트로 답을 줄 뿐이지만, 메타 뮤즈(구동 모델: Muse Spark)는 사용자마다 따로 배정된 클라우드 가상 컴퓨터(Muse Secure VM) 안에서 직접 웹 브라우저를 열고 연결된 앱을 조작합니다. 아래 단계 버튼을 눌러 각 구성 요소의 역할과 안전 장치를 확인해 보세요.
+        </p>
+      </div>
+
+      <div class="arch-panel">
+        <div class="button-row" role="group" aria-label="아키텍처 단계 선택">
+          <button type="button" class="button button--active" id="arch-btn-0" onclick="selectArchStage(0)">① 사용자 지시 및 맥락</button>
+          <button type="button" class="button button--secondary" id="arch-btn-1" onclick="selectArchStage(1)">② Muse Secure VM</button>
+          <button type="button" class="button button--secondary" id="arch-btn-2" onclick="selectArchStage(2)">③ Sentinel 및 보안 저장소</button>
+          <button type="button" class="button button--secondary" id="arch-btn-3" onclick="selectArchStage(3)">④ 사용자 승인 및 저장</button>
+        </div>
+
+        <div class="arch-svg-wrap">
+          <svg viewBox="0 0 820 190" role="img" aria-label="메타 뮤즈 작동 및 보안 아키텍처 흐름도">
+            <!-- Connecting arrows -->
+            <line x1="185" y1="88" x2="225" y2="88" stroke="var(--on-surface)" stroke-width="2.5" />
+            <polygon points="225,83 235,88 225,93" fill="var(--on-surface)" />
+            <line x1="405" y1="88" x2="445" y2="88" stroke="var(--on-surface)" stroke-width="2.5" />
+            <polygon points="445,83 455,88 445,93" fill="var(--on-surface)" />
+            <line x1="615" y1="88" x2="655" y2="88" stroke="var(--on-surface)" stroke-width="2.5" />
+            <polygon points="655,83 665,88 655,93" fill="var(--on-surface)" />
+
+            <!-- Stage 0 -->
+            <g id="svg-stage-0" style="cursor:pointer;" onclick="selectArchStage(0)">
+              <rect x="10" y="26" width="175" height="124" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+              <rect x="10" y="26" width="175" height="28" fill="var(--primary)" />
+              <text x="20" y="45" fill="var(--on-primary)" font-size="12" font-weight="700">1. 사용자 지시</text>
+              <text x="20" y="76" fill="var(--on-surface)" font-size="13" font-weight="700">앱 · 웹 · 위젯</text>
+              <text x="20" y="98" fill="var(--on-surface-variant)" font-size="11">채팅 / 사이드 챗 /</text>
+              <text x="20" y="115" fill="var(--on-surface-variant)" font-size="11">Soul.md 규칙 전달</text>
+              <text x="20" y="136" fill="var(--tertiary)" font-size="11" font-weight="700">앱 닫아도 유지</text>
+            </g>
+
+            <!-- Stage 1 -->
+            <g id="svg-stage-1" style="cursor:pointer;" onclick="selectArchStage(1)">
+              <rect x="235" y="26" width="170" height="124" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="235" y="26" width="170" height="28" fill="var(--tertiary)" />
+              <text x="245" y="45" fill="var(--on-primary)" font-size="12" font-weight="700">2. 클라우드 전용 PC</text>
+              <text x="245" y="76" fill="var(--on-surface)" font-size="13" font-weight="700">Muse Secure VM</text>
+              <text x="245" y="98" fill="var(--on-surface-variant)" font-size="11">개인별 격리 가상 머신</text>
+              <text x="245" y="115" fill="var(--on-surface-variant)" font-size="11">웹 탐색·파일 생성·</text>
+              <text x="245" y="132" fill="var(--on-surface-variant)" font-size="11">DB 구축 및 자체 테스트</text>
+            </g>
+
+            <!-- Stage 2 -->
+            <g id="svg-stage-2" style="cursor:pointer;" onclick="selectArchStage(2)">
+              <rect x="455" y="26" width="160" height="124" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="455" y="26" width="160" height="28" fill="var(--on-surface)" />
+              <text x="465" y="45" fill="var(--background)" font-size="12" font-weight="700">3. 보안 검사</text>
+              <text x="465" y="76" fill="var(--on-surface)" font-size="13" font-weight="700">Sentinel · 저장소</text>
+              <text x="465" y="98" fill="var(--on-surface-variant)" font-size="11">외부 통신 실시간 감시</text>
+              <text x="465" y="115" fill="var(--on-surface-variant)" font-size="11">비밀번호·Stripe Link</text>
+              <text x="465" y="132" fill="var(--on-surface-variant)" font-size="11">AI 모델 직접 열람 차단</text>
+            </g>
+
+            <!-- Stage 3 -->
+            <g id="svg-stage-3" style="cursor:pointer;" onclick="selectArchStage(3)">
+              <rect x="665" y="26" width="145" height="124" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="665" y="26" width="145" height="28" fill="var(--primary)" />
+              <text x="675" y="45" fill="var(--on-primary)" font-size="12" font-weight="700">4. 승인 및 결과</text>
+              <text x="675" y="76" fill="var(--on-surface)" font-size="13" font-weight="700">승인 후 반영</text>
+              <text x="675" y="98" fill="var(--on-surface-variant)" font-size="11">메일·결제 전 확인 창</text>
+              <text x="675" y="115" fill="var(--on-surface-variant)" font-size="11">Library(파일) 저장</text>
+              <text x="675" y="132" fill="var(--on-surface-variant)" font-size="11">Spaces(앱) 고정</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="arch-detail-box" id="arch-detail-box" aria-live="polite">
+          <p class="arch-detail-title" id="arch-detail-title">① 사용자 지시 및 맥락 (앱 · 웹 · 위젯)</p>
+          <p class="arch-detail-desc" id="arch-detail-desc">
+            모바일 앱, 웹(muse.ai), 홈 화면 위젯에서 대화하듯 목표를 입력합니다. 답변을 기다리지 않고 다음 질문을 이어갈 수 있으며, 주제가 다르면 사이드 챗을 열어 분리해도 뮤즈는 전체 맥락을 기억합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Onboarding & Initial Safety Setup -->
+    <section id="sec-onboarding" class="guide-section">
+      <div class="section-header">
+        <span class="section-kicker">2단계 실전 설정 · 가입 직후 필수 체크</span>
+        <h2>가입부터 초기 안전 설정까지 4단계 순서</h2>
+        <p class="section-prose">
+          메타 뮤즈는 외부 앱과 SNS에 직접 연결되므로, 작업을 맡기기 전에 데이터 학습 차단과 승인 권한 범위를 먼저 잠가두는 것이 안전합니다. 오른쪽 체크리스트로 내 설정 완료 여부를 점검하며 따라 해 보세요.
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="steps-stack">
+          <article class="step-block">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div class="step-body">
+              <h3>앱 설치, 계정 로그인 및 말투·위젯 설정</h3>
+              <p>
+                iOS App Store 또는 Google Play에서 개발자가 <strong>Meta Platforms</strong>인지 확인하고 <strong>Meta Muse</strong> 앱(기존 Meta AI 앱과 별개)을 설치하거나 웹(<code>muse.ai</code>)에 접속합니다. 만 18세 이상부터 Meta, Facebook, Instagram 계정 또는 이메일·전화번호로 가입할 수 있습니다.
+              </p>
+              <ul class="step-list">
+                <li><strong>호칭 및 말투 변경:</strong> 한국어 기본 말투가 반말인 경우 채팅창에 “앞으로 존댓말로 답해 줘”라고 입력해 즉시 바꿀 수 있습니다.</li>
+                <li><strong>홈 화면 위젯 추가:</strong> 로그인 직후 안내에 따라 스마트폰 홈 화면에 위젯을 추가하면 한 번의 터치로 대화를 시작하고 주간 사용량을 확인할 수 있습니다.</li>
+                <li><strong>초대 코드 토큰 혜택:</strong> 가입 후 48시간 이내에 다른 사용자의 추천 코드를 입력하면 추천인과 가입자 양쪽 모두 10억 Muse 토큰을 받을 수 있습니다(최대 30회, 300억 토큰 한도 및 이벤트 조건은 앱 안내 확인).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step-block">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div class="step-body">
+              <h3>AI 모델 학습 데이터 활용 끄기 (데이터 관리)</h3>
+              <p>
+                초기 설정 상태에서는 대화 내용이 Meta AI 모델 개선에 활용되도록 켜져 있을 수 있습니다. 개인 일정이나 SNS, 업무 자료를 다룬다면 시작 전 반드시 비활성화하세요.
+              </p>
+              <ul class="step-list">
+                <li><strong>경로:</strong> 왼쪽 아래 메뉴 → <code>설정(Settings)</code> → <code>데이터 관리(Data controls)</code> → <strong>‘AI 모델 개선에 도움 주기’ 끄기</strong></li>
+                <li><strong>적용 범위:</strong> 이 스위치를 끄면 과거 대화에도 동일하게 적용되며, 기존의 대화 이력이나 메모리(기억)는 삭제되지 않습니다.</li>
+                <li><strong>계정 보안:</strong> Meta 계정의 <strong>이중 인증(2단계 인증)</strong>을 함께 켜두는 것을 권장합니다.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step-block">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div class="step-body">
+              <h3>승인 권한 범위(‘항상 묻기’) 및 보안 저장소 설정</h3>
+              <p>
+                기본 권한은 <code>일부 행동에 대해서만 묻기</code>로 되어 있어, 이미 허용한 읽기나 공감 누르기 등은 묻지 않고 실행될 수 있습니다. 작동 방식에 익숙해질 때까지는 보수적으로 설정하세요.
+              </p>
+              <ul class="step-list">
+                <li><strong>권한 변경:</strong> <code>설정</code> → <code>권한(Permissions)</code>에서 커넥터 기본값과 웹 액세스 기본값을 <strong>‘항상 묻기(Always ask)’</strong>로 변경합니다.</li>
+                <li><strong>로그인 정보 분리 보관:</strong> 로그인이 필요한 웹사이트 계정은 대화창에 적지 말고 <code>설정 &gt; 보안 저장소</code>에 저장하세요. AI 모델은 비밀번호를 직접 볼 수 없으며 입력 전에도 승인을 묻습니다.</li>
+                <li><strong>이력 추적:</strong> 에이전트 아바타를 누르면 <strong>활동 기록(Activity log)</strong>에서 실행된 작업을, <strong>예정(Upcoming)</strong> 및 <strong>목표(Goals)</strong> 탭에서 예약 작업을 투명하게 점검할 수 있습니다.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step-block">
+            <span class="step-badge" aria-hidden="true">4</span>
+            <div class="step-body">
+              <h3>커넥터 연결 및 행동 규칙(Soul.md) 지정</h3>
+              <p>
+                <code>설정 &gt; 커넥터</code>에서 Gmail, Google 캘린더, 드라이브, Notion, GitHub 등 꼭 필요한 서비스만 선택해 연결합니다. Facebook, Instagram, Threads는 같은 계정 센터에 묶여 있으면 자동 연동되므로 <strong>허용(자동 실행) vs 요청하기(승인 필요)</strong> 항목을 한 번씩 훑어보세요.
+              </p>
+              <p>
+                목록에 없는 서비스라도 공개 API나 MCP 서버가 있으면 채팅으로 맞춤 커넥터 연결을 요청할 수 있으며, PC 브라우저 보조가 필요하면 <strong>뮤즈 포 크롬(Muse for Chrome)</strong> 확장 프로그램을 설치해 로그인 화면을 함께 보며 초안을 작성할 수 있습니다(최종 발행은 직접 권장).
+              </p>
+              <div class="code-panel" id="soul-md-text">내 취향과 작업 스타일에 맞게 Soul.md를 설정해 줘.
+- 말투: 친절하고 간결한 존댓말로 답하기
+- 작업 방식: 실행 계획을 먼저 보여 주고 내 확인을 받은 뒤 진행하기
+- 금지 사항: 내 승인 없이 메일 발송, 외부 게시, 결제, 파일 삭제 절대 금지</div>
+              <div class="button-row">
+                <button type="button" class="button button--secondary" onclick="copyTextById('soul-md-text', 'soul-copy-status')">
+                  <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
+                  Soul.md 프롬프트 복사
+                </button>
+                <span id="soul-copy-status" class="feedback-inline" aria-live="polite"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sticky-like side checklist column -->
+        <aside class="checklist-panel" aria-label="초기 안전 설정 체크리스트">
+          <div class="checklist-header">
+            <h3>내 초기 설정 체크리스트</h3>
+            <span class="status-tag" id="checklist-badge">0 / 6 완료</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="checklist-progress-bar">
+            <div class="progress-fill" id="checklist-progress-fill"></div>
+          </div>
+          <p class="field-hint" style="margin:0;">체크 상태는 자동 저장되어 다시 열어도 유지됩니다.</p>
+
+          <div class="checklist-items" id="checklist-items"></div>
+
+          <div class="button-row">
+            <button type="button" class="button button--secondary" id="reset-checklist-btn" onclick="handleResetChecklist(this)">초기화</button>
+            <button type="button" class="button button--secondary" onclick="exportHandbookSummary()">내보내기 (.txt)</button>
+          </div>
+          <span id="checklist-feedback" class="feedback-inline" aria-live="polite"></span>
+        </aside>
+      </div>
+
+      <div class="inset inset--warn">
+        <p class="inset-title">초기 사용 시 반드시 알아야 할 3가지 주의사항</p>
+        <ul>
+          <li><strong>채팅으로 권한 설정 변경 불가:</strong> 대화창에 “앞으로 매번 물어봐”라고 적어도 시스템 권한은 바뀌지 않습니다. 반드시 <code>설정 &gt; 권한</code> 또는 승인 팝업의 기간 옵션에서 직접 지정하세요.</li>
+          <li><strong>되돌리기 어려운 작업:</strong> 이메일 발송, 외부 게시, 결제, 중요 기록 변경은 한 번 실행되면 취소할 수 없습니다. 앱을 닫는 것만으로 진행 중인 작업이 중단되지 않으므로, 멈추려면 채팅으로 중단을 지시하고 활동 기록을 확인하세요.</li>
+          <li><strong>쇼핑 플랫폼 접속 제한:</strong> 쿠팡이나 네이버 쇼핑(스마트스토어) 등 비승인 AI 에이전트 접속을 차단한 플랫폼은 조회가 막히거나 실패할 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Part Prompt Formula & Interactive Builder -->
+    <section id="sec-prompt-formula" class="guide-section">
+      <div class="section-header">
+        <span class="section-kicker">3단계 지시 공식 · 실패 없는 업무 위임</span>
+        <h2>스스로 끝까지 실행하는 AI에게 필수인 ‘4요소 지시 공식’</h2>
+        <p class="section-prose">
+          메타 뮤즈는 목표를 주면 계획을 세워 끝까지 실행하는 성향이 강합니다. 따라서 무엇을 찾을지뿐 아니라 <strong>어디까지 할지, 무엇을 절대 하지 말지, 어떤 형태로 멈출지</strong>를 한 문장에 함께 적어야 원치 않는 행동이나 토큰 낭비를 막을 수 있습니다.
+        </p>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <span class="formula-num">요소 01</span>
+          <h3 class="formula-title">원하는 결과 (What)</h3>
+          <p class="formula-desc">단순한 주제가 아니라 구체적인 산출물과 정렬 기준(할인율 순, 리뷰 많은 순, 기한 순)을 지정합니다.</p>
+          <p class="formula-ex">예: 겨울 다운 자켓 3개, 오늘 확인할 중요 메일</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-num">요소 02</span>
+          <h3 class="formula-title">사용할 범위·조건 (Scope)</h3>
+          <p class="formula-desc">예산, 사이즈, 기간, 지역, 참고할 커넥터(예: 무신사, 최근 7일 Gmail, 저장한 릴스)를 못 박습니다.</p>
+          <p class="formula-ex">예: 무신사 95~100 사이즈, 1박 8천 엔 이내</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-num">요소 03</span>
+          <h3 class="formula-title">하지 말 것 (Boundaries)</h3>
+          <p class="formula-desc">AI가 독단적으로 넘어가지 못하도록 결제·예약·발송·삭제·특정 앱 검색 금지선을 명확히 적습니다.</p>
+          <p class="formula-ex">예: 예약·결제는 하지 마, 답장·삭제 금지</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-num">요소 04</span>
+          <h3 class="formula-title">멈출 시점·형식 (Format)</h3>
+          <p class="formula-desc">표, 리스트, 한 장짜리 PDF, 3가지 안 비교 등 결과물 형식과 최종 보고 단계를 지정합니다.</p>
+          <p class="formula-ex">예: 링크 포함 비교표로 정리하고 멈춰 줘</p>
+        </div>
+      </div>
+
+      <div class="inset">
+        <p class="inset-title">실무 팁: 한 번에 완벽하지 않아도 ‘후속 수정’과 ‘사이드 챗’을 쓰세요</p>
+        <p>
+          결과물이 마음에 들지 않거나 PDF·대시보드로 바꾸고 싶을 때는 처음부터 다시 명령하지 말고 “방금 표를 한글 깨짐 없는 한 장짜리 PDF로 만들어 줘”처럼 이어서 말하세요. 여러 주제를 동시에 진행할 때는 좌측 상단 메뉴 → 연필·노트 아이콘으로 <strong>사이드 챗(Side Chat)</strong>을 열면 메인 대화와 맥락을 공유하면서도 화면이 섞이지 않습니다.
+        </p>
+      </div>
+
+      <!-- Interactive Prompt Builder -->
+      <div class="builder-shell" id="prompt-builder">
+        <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+          <span class="status-tag">실습 도구 · 내 작업 프롬프트 조립기</span>
+          <h3 style="margin:0; font-size:var(--subhead-size); font-weight:800;">4요소 프롬프트 빌더</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            아래 예시 프리셋을 불러오거나 내 상황을 직접 입력해 안전한 뮤즈 프롬프트를 만들어 보세요.
+          </p>
+        </div>
+
+        <div class="button-row" role="group" aria-label="프롬프트 프리셋 불러오기">
+          <button type="button" class="button button--secondary" onclick="loadBuilderPreset('shopping')">예시: 무신사 쇼핑 비교</button>
+          <button type="button" class="button button--secondary" onclick="loadBuilderPreset('gmail')">예시: Gmail 중요 메일</button>
+          <button type="button" class="button button--secondary" onclick="loadBuilderPreset('travel')">예시: 인스타 릴스 여행 일정</button>
+          <button type="button" class="button button--secondary" onclick="loadBuilderPreset('briefing')">예시: 매일 아침 브리핑</button>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-fields">
+            <div class="field-group">
+              <label for="inp-what" class="field-label">1. 원하는 결과 (무엇을 찾을지·만들지)</label>
+              <span class="field-hint">정렬 기준이나 개수를 함께 적으면 정확도가 올라갑니다.</span>
+              <input type="text" id="inp-what" class="field-input" oninput="updateBuiltPrompt()" value="겨울 다운 자켓 후보 3개를 할인율 높은 순으로 비교">
+            </div>
+
+            <div class="field-group">
+              <label for="inp-scope" class="field-label">2. 사용할 범위와 조건 (서비스 · 예산 · 기간)</label>
+              <span class="field-hint">제휴 서비스명, 금액 상한, 기간을 구체적으로 적으세요.</span>
+              <input type="text" id="inp-scope" class="field-input" oninput="updateBuiltPrompt()" value="무신사에서 95~100 사이즈, 20만 원 이하 조건만 조회">
+            </div>
+
+            <div class="field-group">
+              <label for="inp-dont" class="field-label">3. 하지 말 것 (안전 금지선)</label>
+              <span class="field-hint">결제·발송·삭제 등 되돌릴 수 없는 행동을 반드시 막아두세요.</span>
+              <input type="text" id="inp-dont" class="field-input" oninput="updateBuiltPrompt()" value="장바구니 담기나 주문·결제는 절대 진행하지 말고">
+            </div>
+
+            <div class="field-group">
+              <label for="inp-format" class="field-label">4. 멈출 시점 및 출력 형식</label>
+              <span class="field-hint">표, 요약 보고서, 3가지 선택지 제안 등 원하는 마무리를 적으세요.</span>
+              <input type="text" id="inp-format" class="field-input" oninput="updateBuiltPrompt()" value="상품별 가격·할인율·특징과 판매 페이지 링크가 포함된 비교표까지만 작성해 줘.">
+            </div>
+          </div>
+
+          <div class="builder-output-panel">
+            <span class="usecase-prompt-label">조립된 뮤즈 실행 프롬프트</span>
+            <pre class="prompt-preview" id="built-prompt-output"></pre>
+            <div class="button-row">
+              <button type="button" class="button" onclick="copyBuiltPrompt()">
+                <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
+                프롬프트 복사하기
+              </button>
+              <button type="button" class="button button--secondary" onclick="saveBuiltPrompt()">내 목록에 저장</button>
+            </div>
+            <span id="builder-feedback" class="feedback-inline" aria-live="polite"></span>
+
+            <div class="saved-prompts-box">
+              <span class="field-label">내가 저장한 프롬프트 (<span id="saved-count">0</span>개)</span>
+              <div id="saved-prompts-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Concrete Use Cases & Korean Partners -->
+    <section id="sec-usecases" class="guide-section">
+      <div class="section-header">
+        <span class="section-kicker">4단계 실전 활용 · 바로 쓰는 예제 10선</span>
+        <h2>한국 일상·쇼핑·SNS·업무에 바로 적용하는 활용법과 프롬프트</h2>
+        <p class="section-prose">
+          인스타그램 저장 릴스 정리부터 한국 제휴 커머스 9곳 최저가 비교, 당근 중고 매물 감시, 나만의 미니앱(Spaces) 제작까지 실제 검증된 활용 사례 10가지를 분야별로 모아두었습니다.
+        </p>
+      </div>
+
+      <div class="button-row" role="group" aria-label="활용 사례 필터">
+        <button type="button" class="button button--active" id="cat-btn-all" onclick="filterUseCases('all')">전체 (10)</button>
+        <button type="button" class="button button--secondary" id="cat-btn-commerce" onclick="filterUseCases('commerce')">쇼핑·중고·여행 (3)</button>
+        <button type="button" class="button button--secondary" id="cat-btn-sns" onclick="filterUseCases('sns')">인스타·SNS (3)</button>
+        <button type="button" class="button button--secondary" id="cat-btn-work" onclick="filterUseCases('work')">메일·일정·브리핑 (2)</button>
+        <button type="button" class="button button--secondary" id="cat-btn-spaces" onclick="filterUseCases('spaces')">스페이스·목표 관리 (2)</button>
+      </div>
+
+      <div class="usecase-list" id="usecase-list"></div>
+
+      <!-- Korean Partners & Restrictions Table -->
+      <div style="display:flex; flex-direction:column; gap:var(--space-sm); margin-top:var(--space-md);">
+        <h3 style="margin:0; font-size:var(--subhead-size); font-weight:800;">한국 공식 제휴 파트너 9곳 및 접속 제한 플랫폼 안내</h3>
+        <p class="section-prose" style="font-size:0.9375rem;">
+          한국 출시와 함께 연동된 9개 제휴 서비스에서는 상품 검색·비교부터 주문 직전 단계까지 막힘없이 진행할 수 있습니다. 반면 비승인 AI 접속을 차단한 플랫폼은 직접 조회가 거절됩니다.
+        </p>
+        <div class="table-scroll">
+          <table class="handbook-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>서비스명</th>
+                <th>주요 활용 가능 작업</th>
+                <th>주의 및 승인 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="status-tag status-tag--ok">공식 제휴</span></td>
+                <td><strong>11번가 · G마켓 · CJ온스타일</strong></td>
+                <td>가격·리뷰 조건별 가전·생필품 비교표 생성 및 주문 직전 준비</td>
+                <td>결제는 사용자 최종 승인 필수</td>
+              </tr>
+              <tr>
+                <td><span class="status-tag status-tag--ok">공식 제휴</span></td>
+                <td><strong>무신사(·29CM) · CJ올리브영</strong></td>
+                <td>사이즈·가격·할인율·후기 조건에 맞춘 패션·뷰티 제품 추천</td>
+                <td>제품 비교 후 링크 확인 권장</td>
+              </tr>
+              <tr>
+                <td><span class="status-tag status-tag--ok">공식 제휴</span></td>
+                <td><strong>마이리얼트립 · 쏘카</strong></td>
+                <td>항공권·숙소 수하물 포함 여부 확인, 특가 알림, 차량 이동 계획</td>
+                <td>예약·결제는 직접 확인 후 진행</td>
+              </tr>
+              <tr>
+                <td><span class="status-tag status-tag--ok">공식 제휴</span></td>
+                <td><strong>요기요 · 지니뮤직</strong></td>
+                <td>배달 메뉴 탐색·주문 준비, 음악 감상·플레이리스트 연동</td>
+                <td>결제·계정 연동 권한 사전 점검</td>
+              </tr>
+              <tr>
+                <td><span class="status-tag status-tag--ok">자체 연동</span></td>
+                <td><strong>Facebook · Instagram · Threads</strong></td>
+                <td>저장 릴스→일정표/장보기 변환, DM 정리·답변 초안, 계정 정지 우려 없는 공식 연동</td>
+                <td>자동 공감 등 ‘허용’ 항목 사전 점검</td>
+              </tr>
+              <tr>
+                <td><span class="status-tag status-tag--warn">접속 제한</span></td>
+                <td><strong>쿠팡 · 네이버 쇼핑(스마트스토어)</strong></td>
+                <td>비승인 AI 비서 접속 차단 정책으로 검색·상품 화면 열람 제한 또는 오류 발생</td>
+                <td>제휴 9개사 또는 크롬 보조 활용 권장</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Pricing, Tokens & Agent Comparison -->
+    <section id="sec-plans" class="guide-section">
+      <div class="section-header">
+        <span class="section-kicker">5단계 요금과 선택 기준 · 한도 및 경쟁 서비스 비교</span>
+        <h2>무료 플랜으로 충분할까? 요금제별 토큰 한도와 타 에이전트 비교</h2>
+        <p class="section-prose">
+          메타 뮤즈는 무료 플랜에서도 유료와 거의 동일한 기능을 제공하며, 주간 무료 토큰 한도가 매주 초기화됩니다. 실사용 기준으로 검색·정리 10여 건과 미니앱 2개를 만들어도 주간 무료 한도의 약 3% 수준만 소모되지만, 영상 생성은 토큰 소모가 크므로 주의해야 합니다.
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="chart-panel">
+          <h3>요금제별 주간 Muse 토큰 한도 비교 (단위: 억 개)</h3>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            사용량은 매주 갱신되며, Free 플랜의 약 1억 개는 비공식 추정치입니다.
+          </p>
+          <div class="chart-box">
+            <canvas id="tokenChart" aria-label="요금제별 주간 토큰 한도 막대 그래프"></canvas>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="table-scroll">
+            <table class="handbook-table">
+              <thead>
+                <tr>
+                  <th>요금제</th>
+                  <th class="num">월 요금(USD)</th>
+                  <th class="num">주간 토큰</th>
+                  <th class="num">하루 전화(미국)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Free (무료)</strong></td>
+                  <td class="num">$0</td>
+                  <td class="num">약 1억 개(추정)</td>
+                  <td class="num">-</td>
+                </tr>
+                <tr>
+                  <td><strong>Power</strong></td>
+                  <td class="num">$20 (약 24,000원대)</td>
+                  <td class="num">5억 개</td>
+                  <td class="num">10회</td>
+                </tr>
+                <tr>
+                  <td><strong>Maximum</strong></td>
+                  <td class="num">$100 (약 119,000원대)</td>
+                  <td class="num">30억 개</td>
+                  <td class="num">20회</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inset">
+            <p class="inset-title">구독 및 결제 주의사항</p>
+            <p style="font-size:0.9375rem;">
+              유료 구독은 취소 전까지 매달 자동 갱신되며, <strong>앱을 삭제해도 구독은 해지되지 않습니다.</strong> <code>설정 &gt; 일반 &gt; 이용 현황</code> 및 구독 관리에서 직접 해지해야 하며, 뮤즈가 대신 구매하는 상품 대금은 구독료와 별도로 결제됩니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+        <h3 style="margin:0; font-size:var(--subhead-size); font-weight:800;">목적별 AI 에이전트 비교: 언제 메타 뮤즈를 쓰고, 언제 다른 도구를 병행할까?</h3>
+        <div class="table-scroll">
+          <table class="handbook-table">
+            <thead>
+              <tr>
+                <th>서비스명</th>
+                <th>강점 및 핵심 구조</th>
+                <th>국내 연동 · 요금</th>
+                <th>추천 사용자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Meta Muse</strong></td>
+                <td>전용 VM + Sentinel 감시, 인스타·스레드 공식 연동, 스페이스(미니앱) 및 홈 위젯</td>
+                <td>무료 시작 / 월 $20·$100<br>11번가·무신사·올리브영 등 9곳</td>
+                <td>무료로 시작해 SNS·일상 예약·쇼핑 비교·나만의 대시보드를 자동화하려는 분</td>
+              </tr>
+              <tr>
+                <td><strong>제미나이 태스크 / 챗GPT 닷</strong></td>
+                <td>구글 워크스페이스(Gmail 발송·메일 문맥) 및 ChatGPT 대화 맥락과 긴밀한 연동</td>
+                <td>구독 연동 / 목적별 무료 병행</td>
+                <td>구글 문서·슬랙·기존 ChatGPT 중심 업무가 많거나 정밀한 계산기 UI가 필요한 분</td>
+              </tr>
+              <tr>
+                <td><strong>Pickle</strong></td>
+                <td>직접 전화 걸어 예약·조율, 친구 에이전트 간 약속 조율</td>
+                <td>유료 전용 (월 $20~$200)<br>네이버·카톡·쿠팡·KTX 연동</td>
+                <td>전화가 필요한 예약이나 국내 생활 앱 중심의 대행 업무를 유료로 맡기려는 분</td>
+              </tr>
+              <tr>
+                <td><strong>Grok Bot</strong></td>
+                <td>역할이 나뉜 여러 봇이 공유 클라우드 PC에서 반복 브라우저 작업 수행</td>
+                <td>유료 전용 (X 구독 포함, $30~$200)</td>
+                <td>반복적인 웹 브라우저 업무를 팀 단위로 분담하려는 사용자</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="handbook-details">
+        <summary>참고: 개인 비서 작업(Meta Muse)과 다단계 팀 문서·발표 협업(MuseWork 등)의 경계</summary>
+        <p class="section-prose" style="font-size:0.9375rem;">
+          일정 정리, 가격 추적, SNS 저장 릴스 활용, 1인 대시보드처럼 개인 목표와 일상 서비스를 잇는 작업은 Meta Muse의 설계 중심에 잘 맞습니다. 반면 여러 보고서·스프레드시트·고객 피드백을 교차 검증해 의사결정용 프레젠테이션과 시각 자료까지 한 프로젝트 안에서 팀 단위로 이어가야 한다면, 협업 문맥이 유지되는 업무 전용 AI 워크스페이스(예: MuseWork)와 역할을 나누어 쓰는 것이 효율적입니다.
+        </p>
+      </details>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <h2>참고 출처 및 기준 시점</h2>
+      <p style="margin:0;">
+        본 안내서는 2026년 9월~12월 기준 공개 자료를 바탕으로 작성되었습니다: Meta 고객 센터(Muse 시작하기 및 커넥터·권한 안내), Meta 출시 및 기능 발표(Muse Secure VM · Sentinel · Spaces), MuseWork 업무 활용 가이드 2026, 이랜서(밸런스 UP)·준이아빠블로그·AI매터스·あるての部屋·npaka 기술 가이드 및 국내 실사용 검증 요약(원카AI·씽크퓨처스·tilnote·프랭키). 서비스 정책, 무료 토큰 한도, 제휴 파트너 및 지역별 기능 지원 범위는 업데이트에 따라 달라질 수 있습니다.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Data grounded in user sources
+    const ARCH_STAGES = [
+      {
+        title: `① 사용자 지시 및 맥락 (앱 · 웹 · 위젯)`,
+        desc: `모바일 앱(Meta Muse), 웹(muse.ai), 홈 화면 위젯에서 목표를 입력합니다. 답변을 기다리지 않고 연속 질문이 가능하며, 주제가 다르면 사이드 챗을 열어 분리해도 뮤즈는 전체 대화 맥락과 Soul.md 규칙을 기억합니다.`
+      },
+      {
+        title: `② Muse Secure VM (사용자별 전용 클라우드 PC)`,
+        desc: `사용자마다 격리 할당된 클라우드 가상 컴퓨터 안에서 브라우저를 열고 양식을 채우거나 파일을 생성합니다. 내 컴퓨터나 앱을 닫아두어도 작업이 멈추지 않고 계속 진행되며, 스페이스 요청 시 DB까지 직접 구축하고 스스로 테스트합니다.`
+      },
+      {
+        title: `③ Sentinel 감시 에이전트 & 보안 저장소`,
+        desc: `같은 가상 머신 안에서 분리 실행되는 독립 감시 에이전트 Sentinel이 외부로 나가는 통신 요청을 검사합니다. 사이트 비밀번호는 보안 저장소에, 결제 카드는 Stripe Link(및 1Password 연동)에 격리되어 AI 모델이 직접 열람할 수 없습니다.`
+      },
+      {
+        title: `④ 사용자 최종 승인 & 라이브러리/스페이스 저장`,
+        desc: `이메일 발송, 외부 게시, 결제처럼 되돌리기 어려운 동작 전에는 반드시 사용자 승인 창을 띄웁니다. 완성된 PDF·표·팟캐스트는 라이브러리(Library) 탭에, 나만의 대시보드·미니앱은 좌측 스페이스(Spaces) 메뉴에 고정됩니다.`
+      }
+    ];
+
+    const CHECKLIST_DEF = [
+      {
+        id: `chk-app`,
+        title: `Meta Platforms 정식 ‘Meta Muse’ 앱 또는 muse.ai 가입`,
+        hint: `Meta AI 앱과 구분해 설치하고 한국어 존댓말·호칭 설정 완료`
+      },
+      {
+        id: `chk-data`,
+        title: `‘AI 모델 개선에 도움 주기’ 끄기 (설정 > 데이터 관리)`,
+        hint: `대화 및 SNS 내용이 AI 모델 학습에 사용되지 않도록 비활성화`
+      },
+      {
+        id: `chk-perm`,
+        title: `승인 권한 기본값을 ‘항상 묻기’로 변경 (설정 > 권한)`,
+        hint: `채팅 지시가 아닌 설정 메뉴에서 직접 변경하고 Meta 계정 이중 인증 켜기`
+      },
+      {
+        id: `chk-vault`,
+        title: `로그인 필요 사이트 계정은 ‘보안 저장소’에 분리 등록`,
+        hint: `채팅창에 비밀번호를 직접 입력하지 않고 보안 저장소 활용`
+      },
+      {
+        id: `chk-conn`,
+        title: `커넥터 최소 권한 연결 및 메타 SNS 자동 연동 점검`,
+        hint: `인스타·스레드·페이스북의 항목별 ‘허용/요청하기’ 상태 확인`
+      },
+      {
+        id: `chk-soul`,
+        title: `Soul.md 행동 규칙 설정 및 홈 화면 위젯(또는 초대 코드) 확인`,
+        hint: `말투·확인 후 진행·금지 사항 고정 (가입 48시간 이내 추천 코드 확인)`
+      }
+    ];
+
+    const USE_CASES = [
+      {
+        cat: `sns`,
+        catLabel: `인스타·SNS`,
+        title: `1. 인스타그램 저장 릴스로 3일 여행 일정표·장보기 목록 만들기`,
+        desc: `인스타그램에 저장만 해두고 잊어버린 맛집·여행·레시피 릴스를 불러와 일자별 동선이나 재료별 장보기 목록으로 자동 변환합니다. 행사가 끝났거나 조건에 맞지 않는 게시물은 알아서 걸러줍니다.`,
+        check: `확인 포인트: 방문 전 실제 영업시간과 휴무일은 한 번 더 직접 확인하세요.`,
+        prompt: `연동된 인스타그램에서 내가 최근 저장한 여행 및 맛집 릴스를 확인해 줘. 종료된 행사나 불확실한 곳은 제외하고 2박 3일 일자별 일정표로 정리해 줘. 식당 예약은 하지 말고 일정표만 작성해 줘.`
+      },
+      {
+        cat: `commerce`,
+        catLabel: `쇼핑·중고·여행`,
+        title: `2. 한국 제휴 커머스(무신사·11번가·G마켓 등) 조건별 최저가 비교표`,
+        desc: `한국 공식 제휴 파트너 9곳(11번가·무신사·올리브영·G마켓 등)에서 사이즈, 리뷰 수, 할인율, 예산 조건을 동시에 만족하는 상품만 추려 판매 링크가 달린 비교표를 만들어 줍니다.`,
+        check: `확인 포인트: 쿠팡·네이버 쇼핑은 접속 제한이 걸릴 수 있으므로 제휴 9개사를 지정하고, 결제는 직접 승인하세요.`,
+        prompt: `11번가와 G마켓에서 3만 원 이하 자취방 전기포트 중 리뷰가 많은 제품 3개만 찾아서 가격·용량·특징·판매 페이지 링크를 비교표로 정리해 줘. 장바구니 담기나 결제는 하지 마.`
+      },
+      {
+        cat: `commerce`,
+        catLabel: `쇼핑·중고·여행`,
+        title: `3. 당근 중고 매물 주기별 탐색 & 가격 하락 추적 알림`,
+        desc: `원하는 조건의 당근 중고 매물을 찾아 링크와 유사 대안을 제시하고, 3일 주기 등 원하는 간격으로 새 매물이 올라오면 알림을 받도록 예약할 수 있습니다. 일반 상품 가격 하락 추적도 지원합니다.`,
+        check: `확인 포인트: 알림 조건과 확인 주기를 설정 화면에서 확정하고, 불필요해지면 ‘예정’ 탭에서 중지하세요.`,
+        prompt: `당근에서 내가 지정한 조건에 맞는 중고 매물을 찾아 링크와 대안을 정리해 주고, 앞으로 3일마다 새 매물이 올라오면 알림을 보내도록 예약 설정을 보여 줘. 판매자에게 먼저 연락하지는 마.`
+      },
+      {
+        cat: `commerce`,
+        catLabel: `쇼핑·중고·여행`,
+        title: `4. 마이리얼트립 항공권·숙소 수하물 포함 비교 & 특가 알림`,
+        desc: `항공권과 숙소 검색 시 위탁 수하물 포함 여부나 수영장·가족 숙박 조건까지 꼼꼼히 따져 후보 3안을 정리하고, 가격 변동 특가 알림을 걸어둘 수 있습니다.`,
+        check: `확인 포인트: 최종 결제 전 실제 예약 페이지의 취소 규정과 날짜를 다시 대조하세요.`,
+        prompt: `마이리얼트립에서 다음 달 다낭 1박 10만 원대 수영장 있는 가족 숙소 3곳과 항공권(위탁 수하물 포함 여부 표시)을 비교표로 정리해 줘. 특가 변동 시 알림 조건도 제안해 주고 결제는 절대 하지 마.`
+      },
+      {
+        cat: `work`,
+        catLabel: `메일·일정·브리핑`,
+        title: `5. Gmail 최근 7일 메일 중요도 분류 및 대응 기한 정리`,
+        desc: `쌓여 있는 받은편지함에서 최근 7일 메일만 읽어 중요한 연락, 답장이 필요한 메일, 기한이 있는 공지로 나누고 오늘 처리할 우선순위대로 요약해 줍니다.`,
+        check: `확인 포인트: ‘답장이나 삭제 금지’ 조건을 반드시 넣어 원치 않는 발송을 막으세요.`,
+        prompt: `연동된 Gmail에서 최근 7일 동안 도착한 메일을 확인해 줘. 중요한 연락, 답장이 필요한 메일, 기한이 있는 공지로 분류해 발신자·제목·요점·대응 기한을 오늘 확인할 순서대로 정리해 줘. 메일 답장이나 삭제는 절대 실행하지 마.`
+      },
+      {
+        cat: `work`,
+        catLabel: `메일·일정·브리핑`,
+        title: `6. 매일 아침 8시 일정·서울 날씨·AI 뉴스 브리핑 & 팟캐스트`,
+        desc: `전용 클라우드 PC에서 매일 정해진 시각에 Google 드라이브/캘린더 일정과 서울 날씨, 최신 AI 뉴스 3줄 요약을 알림으로 보내며, 배속 재생 가능한 한국어 팟캐스트 오디오로도 제작해 줍니다.`,
+        check: `확인 포인트: 등록 후 ‘예정(Upcoming)’ 탭에서 실행 시각이 정상 등록되었는지 확인하세요.`,
+        prompt: `매일 아침 8시에 오늘 서울 날씨, 내 캘린더 일정 요약, 최신 AI 핵심 뉴스 3건을 출처 링크와 함께 브리핑해 줘. 원할 때 배속 재생 가능한 한국어 팟캐스트 오디오로도 변환할 수 있게 준비해 줘.`
+      },
+      {
+        cat: `sns`,
+        catLabel: `인스타·SNS`,
+        title: `7. 인스타그램 DM 정리·답변 초안 & 협업 제안 우선 알림`,
+        desc: `메타 공식 연동 덕분에 계정 정지 걱정 없이 인스타 DM을 분류해 답장 초안을 준비해 줍니다. 협업 제안처럼 중요한 DM을 우선 알려달라고 규칙을 정해둘 수도 있습니다.`,
+        check: `확인 포인트: DM 채팅창 내부가 아니라 뮤즈 앱에서 지시하며, 실제 발송 전 초안을 직접 검토하세요.`,
+        prompt: `연동된 인스타그램의 답장이 필요한 DM을 정리하고, 협업 제안 DM은 최상단에 표시해 줘. 각 메시지에 어울리는 정중한 답변 초안만 작성하고 내 승인 없이는 절대 전송하지 마.`
+      },
+      {
+        cat: `sns`,
+        catLabel: `인스타·SNS`,
+        title: `8. 인스타 프로 계정 30일 실적 분석 & 7일 콘텐츠 기획안`,
+        desc: `지난 30일간 도달, 저장 수, 댓글, 팔로워 증가로 이어진 게시물 경향을 분석하고, 그 데이터를 근거로 다음 7일간 올릴 캡션 초안과 소재 아이디어를 제안합니다.`,
+        check: `확인 포인트: ‘실제 게시 금지’ 조건을 명시하고 기획안의 소재·사실 여부를 최종 검수하세요.`,
+        prompt: `연동된 인스타그램 프로 계정의 지난 30일 게시물 실적을 분석해 저장 수와 팔로워 증가에 기여한 경향을 정리해 줘. 이를 바탕으로 향후 7일 콘텐츠 기획안 5개(주제·의도·캡션 초안·필요 소재)를 제안하되 실제 게시물은 올리지 마.`
+      },
+      {
+        cat: `spaces`,
+        catLabel: `스페이스·목표 관리`,
+        title: `9. 스페이스(Spaces)로 나만의 대시보드 만들기 & 점진적 확장`,
+        desc: `말로 설명하면 화면 UI와 데이터 저장용 데이터베이스까지 만들어 스스로 버튼 동작을 테스트한 뒤 좌측 ‘스페이스’ 메뉴에 고정해 줍니다. 다이어트 기록, 가계부, 블로그 관리, 미니게임까지 재사용 가능합니다.`,
+        check: `확인 포인트: 처음부터 완벽하게 만들기보다 기존 데이터를 유지하면서 기능을 하나씩 추가해 키우세요.`,
+        prompt: `매일 몸무게와 먹은 것을 적으면 그래프로 변화량을 보여 주는 간단한 다이어트 기록 스페이스를 만들어 줘. 모바일에서도 보기 쉽게 구성하고, 수정이 필요할 때 기존 기록이 지워지지 않게 설계해 줘.`
+      },
+      {
+        cat: `spaces`,
+        catLabel: `스페이스·목표 관리`,
+        title: `10. 복합 목표 5단계 분해 & 자동/확인/수동 경계 설계`,
+        desc: `장기 목표를 맡길 때 곧바로 실행시키지 말고 조사·분석·기획·실행·회고로 작업을 쪼개어, 뮤즈가 자동으로 할 일과 내가 확인·수동 처리할 일의 경계선부터 합의하는 고급 활용법입니다.`,
+        check: `확인 포인트: 전체 계획 승인 전까지 외부 게시·결제·유료 계약을 모두 개별 승인 대상으로 잠그세요.`,
+        prompt: `향후 3개월간 SNS와 블로그 유입을 늘리는 것이 목표야. 먼저 작업을 조사·분석·기획·실행·회고로 분해하고, 자동 진행 작업과 내 확인이 필요한 작업을 구분해 실행 전 전체 계획표부터 보여 줘. 외부 게시·발송·결제는 반드시 개별 승인을 요청해.`
+      }
+    ];
+
+    const BUILDER_PRESETS = {
+      shopping: {
+        what: `겨울 다운 자켓 후보 3개를 할인율 높은 순으로 비교`,
+        scope: `무신사에서 95~100 사이즈, 20만 원 이하 조건만 조회`,
+        dont: `장바구니 담기나 주문·결제는 절대 진행하지 말고`,
+        format: `상품별 가격·할인율·특징과 판매 페이지 링크가 포함된 비교표까지만 작성해 줘.`
+      },
+      gmail: {
+        what: `최근 7일간 도착한 메일을 중요 연락·답장 필요·기한 공지로 분류`,
+        scope: `연동된 Gmail만 확인하고 내 문자 메시지는 검색하지 않기`,
+        dont: `메일 답장, 전달, 삭제 작업은 절대 실행하지 말고`,
+        format: `발신자·제목·요점·대응 기한을 오늘 확인할 우선순위 표로 정리해 줘.`
+      },
+      travel: {
+        what: `2박 3일 일자별 여행 및 맛집 동선 일정표 작성`,
+        scope: `인스타그램에 내가 저장한 여행·맛집 릴스를 바탕으로 1박 10만 원대 조건 반영`,
+        dont: `숙소나 식당 예약, 결제는 진행하지 말고`,
+        format: `종료된 행사·휴무 의심 릴스는 제외하고 이동 동선 중심의 일자별 표로 정리해 줘.`
+      },
+      briefing: {
+        what: `오늘의 서울 날씨, 일정 요약 및 핵심 AI 뉴스 3건 브리핑`,
+        scope: `연동된 Google 캘린더와 신뢰할 수 있는 기술 미디어·공식 발표 기준(루머 구분)`,
+        dont: `외부에 공유하거나 일정 수정을 임의로 실행하지 말고`,
+        format: `매일 아침 8시 정기 실행 설정 내용을 먼저 보여 준 뒤 3줄 요약과 출처 URL 형식으로 알려 줘.`
+      }
+    };
+
+    // App State (persisted via notebookAppApi)
+    let appState = {
+      checkedIds: [],
+      savedPrompts: [],
+      activeArchStage: 0,
+      activeUseCaseCat: 'all'
+    };
+
+    let tokenChartInstance = null;
+
+    // Navigation helper
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Architecture interactive selector
+    function selectArchStage(index) {
+      appState.activeArchStage = index;
+      const stage = ARCH_STAGES[index];
+      const titleEl = document.getElementById('arch-detail-title');
+      const descEl = document.getElementById('arch-detail-desc');
+      if (titleEl && stage) titleEl.textContent = stage.title;
+      if (descEl && stage) descEl.textContent = stage.desc;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('arch-btn-' + i);
+        if (btn) {
+          if (i === index) {
+            btn.className = 'button button--active';
+          } else {
+            btn.className = 'button button--secondary';
+          }
+        }
+        const svgGrp = document.getElementById('svg-stage-' + i);
+        if (svgGrp) {
+          const rect = svgGrp.querySelector('rect');
+          if (rect) {
+            if (i === index) {
+              rect.setAttribute('stroke', 'var(--primary)');
+              rect.setAttribute('stroke-width', '3');
+            } else {
+              rect.setAttribute('stroke', 'var(--outline-variant)');
+              rect.setAttribute('stroke-width', '1.5');
+            }
+          }
+        }
+      }
+      persistState();
+    }
+
+    // Checklist rendering & toggle
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      const badge = document.getElementById('checklist-badge');
+      const fill = document.getElementById('checklist-progress-fill');
+      const bar = document.getElementById('checklist-progress-bar');
+      if (!container) return;
+
+      const total = CHECKLIST_DEF.length;
+      const doneCount = appState.checkedIds.length;
+
+      container.innerHTML = CHECKLIST_DEF.map(function(item) {
+        const isDone = appState.checkedIds.indexOf(item.id) !== -1;
+        return `
+          <label class="check-row ${isDone ? 'is-done' : ''}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${isDone ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')">
+            <span class="check-row-text">
+              <span class="check-row-title">${item.title}</span>
+              <span class="check-row-hint">${item.hint}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+
+      if (badge) {
+        badge.textContent = `${doneCount} / ${total} 완료`;
+        badge.className = doneCount === total ? 'status-tag status-tag--ok' : 'status-tag';
+      }
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute('aria-valuenow', String(doneCount));
+    }
+
+    function toggleChecklistItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      // Reset arming if user modifies checklist
+      const resetBtn = document.getElementById('reset-checklist-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = '초기화';
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function handleResetChecklist(btn) {
+      if (!btn) return;
+      const msg = document.getElementById('checklist-feedback');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '다시 누르면 초기화';
+        if (msg) {
+          msg.className = 'feedback-inline is-error';
+          msg.textContent = '체크 기록을 모두 비우려면 버튼을 한 번 더 누르세요.';
+        }
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '초기화';
+      appState.checkedIds = [];
+      renderChecklist();
+      persistState();
+      if (msg) {
+        msg.className = 'feedback-inline';
+        msg.textContent = '체크리스트가 초기화되었습니다.';
+      }
+    }
+
+    // Copy helper with graceful fallback
+    function copyTextValue(text, feedbackElId) {
+      const el = document.getElementById(feedbackElId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (el) {
+            el.className = 'feedback-inline';
+            el.textContent = '클립보드에 복사되었습니다.';
+          }
+        }).catch(function() {
+          fallbackCopy(text, el);
+        });
+      } else {
+        fallbackCopy(text, el);
+      }
+    }
+
+    function fallbackCopy(text, el) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (el) {
+          el.className = 'feedback-inline';
+          el.textContent = '클립보드에 복사되었습니다.';
+        }
+      } catch (e) {
+        if (el) {
+          el.className = 'feedback-inline is-error';
+          el.textContent = '브라우저 제한으로 자동 복사가 되지 않았습니다. 텍스트를 직접 선택해 복사해 주세요.';
+        }
+      }
+    }
+
+    function copyTextById(sourceId, feedbackId) {
+      const src = document.getElementById(sourceId);
+      if (!src) return;
+      copyTextValue(src.textContent.trim(), feedbackId);
+    }
+
+    // Prompt Builder logic
+    function loadBuilderPreset(key) {
+      const preset = BUILDER_PRESETS[key];
+      if (!preset) return;
+      const w = document.getElementById('inp-what');
+      const s = document.getElementById('inp-scope');
+      const d = document.getElementById('inp-dont');
+      const f = document.getElementById('inp-format');
+      if (w) w.value = preset.what;
+      if (s) s.value = preset.scope;
+      if (d) d.value = preset.dont;
+      if (f) f.value = preset.format;
+      updateBuiltPrompt();
+      const fb = document.getElementById('builder-feedback');
+      if (fb) {
+        fb.className = 'feedback-inline';
+        fb.textContent = '선택한 예시가 입력란에 적용되었습니다.';
+      }
+    }
+
+    function buildPromptString() {
+      const wEl = document.getElementById('inp-what');
+      const sEl = document.getElementById('inp-scope');
+      const dEl = document.getElementById('inp-dont');
+      const fEl = document.getElementById('inp-format');
+      const w = wEl ? wEl.value.trim() : '';
+      const s = sEl ? sEl.value.trim() : '';
+      const d = dEl ? dEl.value.trim() : '';
+      const f = fEl ? fEl.value.trim() : '';
+
+      const parts = [];
+      if (s) parts.push(`[범위·조건] ${s}`);
+      if (w) parts.push(`[원하는 결과] ${w}`);
+      if (d) parts.push(`[금지 사항] ${d}`);
+      if (f) parts.push(`[출력·멈춤 시점] ${f}`);
+
+      if (parts.length === 0) {
+        return '위 4가지 항목 중 최소 한 개 이상을 입력하면 실행용 프롬프트가 완성됩니다.';
+      }
+      return parts.join('\n');
+    }
+
+    function updateBuiltPrompt() {
+      const out = document.getElementById('built-prompt-output');
+      if (out) {
+        out.textContent = buildPromptString();
+      }
+    }
+
+    function copyBuiltPrompt() {
+      const out = document.getElementById('built-prompt-output');
+      if (!out) return;
+      copyTextValue(out.textContent, 'builder-feedback');
+    }
+
+    function saveBuiltPrompt() {
+      const wEl = document.getElementById('inp-what');
+      const sEl = document.getElementById('inp-scope');
+      const dEl = document.getElementById('inp-dont');
+      const fEl = document.getElementById('inp-format');
+      const fb = document.getElementById('builder-feedback');
+
+      const hasInput = (wEl && wEl.value.trim()) || (sEl && sEl.value.trim());
+      if (!hasInput) {
+        if (fb) {
+          fb.className = 'feedback-inline is-error';
+          fb.textContent = '저장하려면 원하는 결과나 범위 조건을 먼저 입력해 주세요.';
+        }
+        return;
+      }
+
+      const text = buildPromptString();
+      if (appState.savedPrompts.indexOf(text) === -1) {
+        appState.savedPrompts.unshift(text);
+        if (appState.savedPrompts.length > 8) {
+          appState.savedPrompts = appState.savedPrompts.slice(0, 8);
+        }
+        renderSavedPrompts();
+        persistState();
+        if (fb) {
+          fb.className = 'feedback-inline';
+          fb.textContent = '내 프롬프트 목록에 저장되었습니다.';
+        }
+      } else {
+        if (fb) {
+          fb.className = 'feedback-inline';
+          fb.textContent = '이미 저장된 프롬프트입니다.';
+        }
+      }
+    }
+
+    function removeSavedPrompt(index) {
+      if (index < 0 || index >= appState.savedPrompts.length) return;
+      appState.savedPrompts.splice(index, 1);
+      renderSavedPrompts();
+      persistState();
+    }
+
+    function renderSavedPrompts() {
+      const list = document.getElementById('saved-prompts-list');
+      const countEl = document.getElementById('saved-count');
+      if (countEl) countEl.textContent = String(appState.savedPrompts.length);
+      if (!list) return;
+
+      if (appState.savedPrompts.length === 0) {
+        list.innerHTML = `<p class="field-hint" style="margin:0;">아직 저장된 프롬프트가 없습니다. 위에서 조립한 뒤 ‘내 목록에 저장’을 눌러 보관하세요.</p>`;
+        return;
+      }
+
+      list.innerHTML = appState.savedPrompts.map(function(txt, idx) {
+        const safeTxt = txt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div class="saved-prompt-item">
+            <pre class="saved-prompt-text">${safeTxt}</pre>
+            <div class="button-row" style="flex-shrink:0;">
+              <button type="button" class="button button--secondary button--compact" onclick="copySavedPrompt(${idx})">복사</button>
+              <button type="button" class="button button--secondary button--compact" onclick="removeSavedPrompt(${idx})">삭제</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copySavedPrompt(idx) {
+      const txt = appState.savedPrompts[idx];
+      if (!txt) return;
+      copyTextValue(txt, 'builder-feedback');
+    }
+
+    // Use Cases rendering & filtering
+    function filterUseCases(cat) {
+      appState.activeUseCaseCat = cat;
+      const cats = ['all', 'commerce', 'sns', 'work', 'spaces'];
+      cats.forEach(function(c) {
+        const btn = document.getElementById('cat-btn-' + c);
+        if (btn) {
+          btn.className = c === cat ? 'button button--active' : 'button button--secondary';
+        }
+      });
+      renderUseCases();
+      persistState();
+    }
+
+    function renderUseCases() {
+      const container = document.getElementById('usecase-list');
+      if (!container) return;
+
+      const filtered = appState.activeUseCaseCat === 'all'
+        ? USE_CASES
+        : USE_CASES.filter(function(u) { return u.cat === appState.activeUseCaseCat; });
+
+      container.innerHTML = filtered.map(function(u, idx) {
+        const fbId = `uc-fb-${idx}`;
+        const preId = `uc-pre-${idx}`;
+        return `
+          <article class="usecase-item">
+            <div class="usecase-meta">
+              <div><span class="status-tag">${u.catLabel}</span></div>
+              <h3>${u.title}</h3>
+              <p>${u.desc}</p>
+              <p class="usecase-check">${u.check}</p>
+            </div>
+            <div class="usecase-prompt-box">
+              <span class="usecase-prompt-label">실제 입력 프롬프트 예시</span>
+              <pre class="usecase-prompt-text" id="${preId}">${u.prompt}</pre>
+              <div class="button-row">
+                <button type="button" class="button button--secondary" onclick="copyTextById('${preId}', '${fbId}')">
+                  <i data-lucide="copy" aria-hidden="true" style="width:16px;height:16px;"></i>
+                  예시 복사
+                </button>
+                <span id="${fbId}" class="feedback-inline" aria-live="polite"></span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Export guide summary (.txt)
+    function exportHandbookSummary() {
+      const doneItems = CHECKLIST_DEF.filter(function(item) {
+        return appState.checkedIds.indexOf(item.id) !== -1;
+      }).map(function(item) { return `- [완료] ${item.title}`; });
+
+      const pendingItems = CHECKLIST_DEF.filter(function(item) {
+        return appState.checkedIds.indexOf(item.id) === -1;
+      }).map(function(item) { return `- [미완료] ${item.title}`; });
+
+      const lines = [
+        `메타 뮤즈(Meta Muse) 내 설정 체크리스트 & 저장 프롬프트`,
+        `==================================================`,
+        `체크리스트 진행률: ${appState.checkedIds.length} / ${CHECKLIST_DEF.length}`,
+        ``,
+        doneItems.join('\n'),
+        pendingItems.join('\n'),
+        ``,
+        `현재 조립된 프롬프트:`,
+        buildPromptString(),
+        ``,
+        `저장한 프롬프트 목록 (${appState.savedPrompts.length}건):`,
+        appState.savedPrompts.length > 0 ? appState.savedPrompts.join('\n---\n') : '(없음)'
+      ];
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'meta-muse-checklist-prompts.txt'
+        });
+      } else {
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'meta-muse-checklist-prompts.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      const msg = document.getElementById('checklist-feedback');
+      if (msg) {
+        msg.className = 'feedback-inline';
+        msg.textContent = '텍스트 파일(.txt) 다운로드를 시작했습니다.';
+      }
+    }
+
+    // Chart.js Token Allowance Bar Chart
+    function renderTokenChart() {
+      const canvas = document.getElementById('tokenChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cContext = styles.getPropertyValue('--data-context').trim() || '#b1b4b6';
+      const cData1 = styles.getPropertyValue('--data-1').trim() || '#1a569e';
+      const cPrimary = styles.getPropertyValue('--primary').trim() || '#162e51';
+      const cOnSurface = styles.getPropertyValue('--on-surface').trim() || '#0b0c0c';
+      const cVariant = styles.getPropertyValue('--on-surface-variant').trim() || '#505a5f';
+      const cGrid = styles.getPropertyValue('--outline-variant').trim() || '#b1b4b6';
+
+      if (tokenChartInstance) {
+        tokenChartInstance.destroy();
+      }
+
+      tokenChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Free ($0 · 비공식 추정)', 'Power ($20/월)', 'Maximum ($100/월)'],
+          datasets: [{
+            label: '주간 Muse 토큰 (억 개)',
+            data: [1, 5, 30],
+            backgroundColor: [cContext, cData1, cPrimary],
+            borderRadius: 0,
+            barPercentage: 0.55
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `주간 약 ${ctx.parsed.y}억 Muse 토큰`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: cOnSurface },
+              ticks: { color: cOnSurface, font: { weight: '700' } }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 35,
+              border: { display: false },
+              grid: { color: cGrid },
+              ticks: {
+                color: cVariant,
+                callback: function(val) { return `${val}억`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Persistence via notebookAppApi
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Non-fatal in preview
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+            if (Array.isArray(saved.savedPrompts)) appState.savedPrompts = saved.savedPrompts;
+            if (typeof saved.activeArchStage === 'number') appState.activeArchStage = saved.activeArchStage;
+            if (typeof saved.activeUseCaseCat === 'string') appState.activeUseCaseCat = saved.activeUseCaseCat;
+          }
+        } catch (e) {
+          // Start fresh
+        }
+      }
+
+      selectArchStage(appState.activeArchStage);
+      renderChecklist();
+      updateBuiltPrompt();
+      renderSavedPrompts();
+      filterUseCases(appState.activeUseCaseCat);
+      renderTokenChart();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
